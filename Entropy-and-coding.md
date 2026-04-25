@@ -1,16 +1,16 @@
 # Types of Entropy
 
-The most basic notion of entropy is that it is the minimum number of bits required by identifiers, called codes C(n). One type of entropy, called **Shannon Entropy**, assumes there is a source with u elements, each with known probabilities P(u). Using codes of len l(u) bits, we can assume the minimum possible average C(u) len with:
+The most basic notion of entropy is that it is the minimum number of bits required by identifiers, called codes C(n). One type of entropy, called **Shannon Entropy**, assumes there is a source U with u elements, each with known probabilities P(u). Using codes of len l(u) bits, we can assume the minimum possible average C(u) len with:
 
-- **H**(**U**)**= **−**u**∈**U**∑P**(**u**)**log**2P**(**u**)
+- H(Pr) = - ∑_{u ∈ U} Pr(u) log₂ 1/Pr(u)
 
 Considering l(u) = log2P(u):
 
-- **E**[**ℓ**(**u**)]**=**∑**P**(**u**)**ℓ**(**u**)
+- E[ℓ] = - ∑_{u ∈ U} P(u) ℓ(u)
 
 The **Empiric Entropy**, on the other hand, shares the same objective as the Shannon, but its a aproximatly algorithm based on observed facts (u dont know the real probabilities). We use P(u) as frequency(u)/n, where n is the total number of cases/elements given by the source:
 
-- **H=**−*∑**P***(**u**)**lo**gP(**u**)
+- H = - ∑ P(u) log P(u)
 
 It works as a valid aproximation of the real entropy.
 
@@ -24,12 +24,13 @@ An encoding is said unambiguos if, there is no relation between the prefixes of 
 	Example: 000 => u1u1u1, or u3u1, or u1u3
 	Unambiguos: C(u1) = 0, C(u2) = 10, C(u3) = 11.
 
-[alt][images/Shannon-Codes.png]
-(Example of unambiguos codes)
+![Unambiguos Codes](https://raw.githubusercontent.com/wiki/Yanneti2/Estruturas-de-dados-Compactas/images/UC.png)
+
+(Example of unambiguos codes with its respective algorithm, l(un) = lenght and C(un) = code)
 
 Given a set of binary codes of lenght l(uk) each, to craft a set of unique and unabiguos codes (prefix freee) we can use the **Kraft-McMillan inequality,** so that is satisfies:
 
-- **∑2(**−**ℓ**(**u**)) ≤ 1
+- ∑_{u ∈ U} 2^{-ℓ(u)} ≤ 1
 
 # Huffman Codes
 
@@ -44,21 +45,21 @@ Imagine we want to encode a simple message like "hello world", using the traditi
 
 In this representation (im ignoring the ascii code representation) each char uses 8 bits. But the matter is it dosent concern itself with the frequency of that symbol appearence. Take a closer look at the letter 'l', it appears 3 times, or has a weight of 3/10, that means "01101100" is repeated three times. Thats a unnecessary waste of bits!! That's when it gets redundant, causing a considerable drawback in performance.
 
-[alt][images/HT-example]
-(Previous example continuation)
+![HT](https://raw.githubusercontent.com/wiki/Yanneti2/Estruturas-de-dados-Compactas/images/HT-example.png)
 
 In that context, the Huffman algorithm was created. This coding made by David A. Huffman is a lossless data compression algorithm that reduces the total number of bits required to represent text. It does so by assigning binary codes to the frequently used symbols, in order to create an optimal prefix code tree.
 
-Initially, it is created a node for each distinct character, with a frequency value called weight, which correspondes to a singular tree T(i) for {i `∈` [0,n-1]}. The construction of the tree follow a bottom up priority queue (heap) with this array of tree roots as input and builds up the Huffman Tree (H.F.) as output. This  convertion into a binary tree takes O(n log n) time.
+Initially, it is created a node for each distinct character, with a frequency value called weight, which correspondes to a singular tree T(i) for {i ∈ [0,n-1]}. The construction of the tree follow a bottom up priority queue (heap) with this array of tree roots as input and builds up the Huffman Tree (H.F.) as output. This  convertion into a binary tree takes O(n log n) time.
 
-[alt][images/Figure-2.3]
-(A visual example of H.F. build)
+![Visual HF](https://raw.githubusercontent.com/wiki/Yanneti2/Estruturas-de-dados-Compactas/images/Figure-2.3.png)
+
+(A visual example of H.F. build, extracted from figure-2.3 of Navarro's book)
 
 The single H.T. resulting from the construction can be interpreted going left as the bit 0 and right as the bit 1. Then the path from the root to a leaf spells out the code C(n) of that node(n). These paths need to be explicitly "translated" so that the original message can be decrypted.
 
 Useful Media:
 
-* https://www.geeksforgeeks.org/dsa/huffman-coding-greedy-algo-3/
-* https://youtu.be/co4_ahEDCho
-* https://itsfuad.medium.com/understanding-huffman-coding-an-efficient-compression-algorithm-1f0b6c2df88e
-* http://sticksandstones.kstrom.com/appen.html
+* [HF-algorithm](https://www.geeksforgeeks.org/dsa/huffman-coding-greedy-algo-3/)
+* [HF-visual-algorithm](https://youtu.be/co4_ahEDCho)
+* [HF-theory](https://itsfuad.medium.com/understanding-huffman-coding-an-efficient-compression-algorithm-1f0b6c2df88e)
+* [ASCII-binary-table](http://sticksandstones.kstrom.com/appen.html)
