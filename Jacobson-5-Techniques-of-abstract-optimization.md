@@ -1,7 +1,7 @@
 ## Description
 
 `JacobsonRank` is a compact data structure built on top of a
-[bitVector](Bitvector.md) that supports `rank` and `select` queries in
+[bitVector](Gonzalo-4-Bitvectors) that supports `rank` and `select` queries in
 $O(1)$ time. It implements the structure described in Jacobson
 (1989) and further developed in Navarro's *Compact Data Structures*.
 
@@ -109,7 +109,7 @@ With `-D selectstructure`, need to call `build_select` before querying:
 
 ## Depends on
 
-- [BitVector](Bitvector) — the underlying bitvector
+- [BitVector](Gonzalo-4-Bitvectors) — the underlying bitvector
 - `<cmath>` — `ceil`, `log2`, `log`
 - `<cstdlib>` — `malloc`, `free`
 - `endian.h` — word size detection (`NBITS`, `TYPE`)
