@@ -19,7 +19,7 @@ A bitvector is a compact data type implemented using a bit array $B[1,n]$ that s
 - `size_t cap()`: Returns the number of words currently allocated.
 
 ### Rank & Select
-Rank and select are built into the bitvector via an integrated [JacobsonRank](JacobsonRank) index. You must call `JacobsonRank_build()` before using any rank or select operation.
+Rank and select are built into the bitvector via an integrated [JacobsonRank](Jacobson-5-Techniques-of-abstract-optimization) index. You must call `JacobsonRank_build()` before using any rank or select operation.
 
 - `void JacobsonRank_build()`: Builds the internal JacobsonRank rank/select index. Must be called before `rank0`, `rank1`, `select0`, or `select1`.
 - `unsigned long long rank1(i)`: Returns the number of 1s in $B[0..i]$.
@@ -27,7 +27,7 @@ Rank and select are built into the bitvector via an integrated [JacobsonRank](Ja
 - `unsigned long long select1(i)`: Returns the position of the $i$-th 1 in B.
 - `unsigned long long select0(i)`: Returns the position of the $i$-th 0 in B.
 - `void build_select1()`: Builds an auxiliary structure to speed up `select1`. Optional, but recommended for workloads with many select queries.
-- `void build_select0()`: Same as above for `select0`. See [JacobsonRank](JacobsonRank) for details.
+- `void build_select0()`: Same as above for `select0`. See [JacobsonRank](Jacobson-5-Techniques-of-abstract-optimization) for details.
 
 ## Usage
 
@@ -51,7 +51,7 @@ Bits are accessed via the `[]` operator:
 int bit = B[i]; // returns 0 or 1
 ```
 ### Rank & Select
-Build the [Jacobson](JacobsonRank) index after populating the bitvector, then query freely:
+Build the [Jacobson](Jacobson-5-Techniques-of-abstract-optimization) index after populating the bitvector, then query freely:
 ```cpp
 B.JacobsonRank_build();
 
