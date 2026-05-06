@@ -9,6 +9,7 @@ A guided study from Unicamp that focus on data-structures, its compressed forms 
 Navarro's:
 - 2 - Entropy and Coding;
 - 4 - Bitvectors;
+- 6.2 - Wavelet Trees;
 - 7 - Parentheses;
 - 8 - Trees;
 - 9 - Graphs;
