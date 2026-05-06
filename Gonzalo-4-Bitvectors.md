@@ -18,7 +18,7 @@ A bitvector is a compact data type implemented using a bit array $B[1,n]$ that s
 - `size_t size()`: Returns the number of bits in the bitvector (logical length).
 - `size_t cap()`: Returns the number of words currently allocated.
 
-> Note: `rank` and `select` are not part of the bitvector itself (see [JacobsonRank](JacobsonRank.md)).
+> Note: `rank` and `select` are not part of the bitvector itself (see [JacobsonRank](JacobsonRank)).
 
 
 ## Usage

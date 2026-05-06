@@ -16,7 +16,7 @@ It works as a valid aproximation of the real entropy.
 
 The **Worst Case Entropy** refers to the minimum number of bits required by codes to unambiguosly encode all of the u codes that belong into the universe U.
 
-- WCE(|U|) = log₂(|U|) 
+- WCE(|U|) = log₂(|U|)
 
 If all the codes have the same length, then this length has to be at least ceil(WCE) bits long. If they have different lengths, the longest ones still have ceil(WCE) bits.
 
@@ -33,9 +33,9 @@ An encoding is said unambiguos if, there is no relation between the prefixes of 
 A example of a unambiguos code algorithm is the following:
     - Initially consider the binary 0 to the power of the smallest length of word in the given set;
     - For each number of (l(k) - (number of digits of the present code)), appends a zero to the end of the current encoding;
-    - After each encoding, adds binary one, being the resulting code the base of the next step (previous line); 
+    - After each encoding, adds binary one, being the resulting code the base of the next step (previous line);
 
-![Unambiguos Codes](https://raw.githubusercontent.com/wiki/Yanneti2/Estruturas-de-dados-Compactas/images/UC.png)
+![Unambiguos Codes](https://raw.githubusercontent.com/wiki/Yanneti2/Estruturas-de-dados-Compactas/images/Shannon.png)
 
 (Example of unambiguos codes, where l(un) = lenght and C(un) = code)
 

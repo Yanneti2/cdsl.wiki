@@ -109,7 +109,7 @@ With `-D selectstructure`, need to call `build_select` before querying:
 
 ## Depends on
 
-- [bitVector](link) — the underlying bitvector
+- [BitVector](Bitvector) — the underlying bitvector
 - `<cmath>` — `ceil`, `log2`, `log`
 - `<cstdlib>` — `malloc`, `free`
 - `endian.h` — word size detection (`NBITS`, `TYPE`)
