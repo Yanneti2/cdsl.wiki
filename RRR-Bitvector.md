@@ -23,7 +23,7 @@ A precomputed table maps every $(class, offset)$ pair back to the original bit p
 Decoding a block during a query is therefore a single table lookup.
 
 
-<img width="2372" height="853" alt="svgviewer-output (1)" src="https://github.com/user-attachments/assets/bf3726ea-08b4-468f-b977-fbb9afe0e4a8" />
+<img alt="svgviewer-output (1)" src="https://github.com/user-attachments/assets/bf3726ea-08b4-468f-b977-fbb9afe0e4a8" />
 
 
 ### Superblocks
