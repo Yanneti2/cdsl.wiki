@@ -230,11 +230,10 @@ delete rrr;
 | Offset storage                 | Variable-width `bitsequence`  | Fixed `uint16_t` array        |
 | Class storage                  | `uvector` (packed)            | `uint16_t` array              |
 | Lookup table storage           | Array of `uvector`            | `vector<vector<TYPE>>`        |
-| Use as correctness baseline    | ✓                             | —                             |
 
 The GPT original is more space-efficient at the bit level because it uses variable-width packed
 storage for offsets and classes. The main implementation trades some of that compression for
-simplicity and full `rank`/`select` support in both directions, and integrates naturally with the
+simplicity and integrates naturally with the
 project's own [bitVector](Gonzalo-4-Bitvectors).
 
 
