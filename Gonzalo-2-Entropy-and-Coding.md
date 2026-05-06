@@ -8,11 +8,17 @@ Considering l(u) = log2P(u):
 
 - E[ℓ] = - ∑_{u ∈ U} P(u) ℓ(u)
 
-The **Empiric Entropy**, on the other hand, shares the same objective as the Shannon, but its a aproximatly algorithm based on observed facts (u dont know the real probabilities). We use P(u) as frequency(u)/n, where n is the total number of cases/elements given by the source:
+The **Empiric Entropy**, shares the same objective as the Shannon, but its a aproximatly algorithm based on observed facts (u dont know the real probabilities). We use P(u) as frequency(u)/n, where n is the total number of cases/elements given by the source:
 
 - H = - ∑ P(u) log P(u)
 
 It works as a valid aproximation of the real entropy.
+
+The **Worst Case Entropy** refers to the minimum number of bits required by codes to unambiguosly encode all of the u codes that belong into the universe U.
+
+- WCE(|U|) = log₂(|U|) 
+
+If all the codes have the same length, then this length has to be at least ceil(WCE) bits long. If they have different lengths, the longest ones still have ceil(WCE) bits.
 
 # Codes
 
@@ -24,9 +30,14 @@ An encoding is said unambiguos if, there is no relation between the prefixes of 
 	Example: 000 => u1u1u1, or u3u1, or u1u3
 	Unambiguos: C(u1) = 0, C(u2) = 10, C(u3) = 11.
 
+A example of a unambiguos code algorithm is the following:
+    - Initially consider the binary 0 to the power of the smallest length of word in the given set;
+    - For each number of (l(k) - (number of digits of the present code)), appends a zero to the end of the current encoding;
+    - After each encoding, adds binary one, being the resulting code the base of the next step (previous line); 
+
 ![Unambiguos Codes](https://raw.githubusercontent.com/wiki/Yanneti2/Estruturas-de-dados-Compactas/images/UC.png)
 
-(Example of unambiguos codes with its respective algorithm, l(un) = lenght and C(un) = code)
+(Example of unambiguos codes, where l(un) = lenght and C(un) = code)
 
 Given a set of binary codes of lenght l(uk) each, to craft a set of unique and unabiguos codes (prefix freee) we can use the **Kraft-McMillan inequality,** so that is satisfies:
 
