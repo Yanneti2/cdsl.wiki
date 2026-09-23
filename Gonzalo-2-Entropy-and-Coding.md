@@ -75,3 +75,28 @@ Useful Media:
 * [HF-visual-algorithm](https://youtu.be/co4_ahEDCho)
 * [HF-theory](https://itsfuad.medium.com/understanding-huffman-coding-an-efficient-compression-algorithm-1f0b6c2df88e)
 * [ASCII-binary-table](http://sticksandstones.kstrom.com/appen.html)
+
+# Operations
+
+- `probalitities_frequency(string S)`: receives a string a create a heap according with string characters probalitities
+- `HuffmanTree(string S)`: Builds the tree from a heap created from the String S
+- `huffman_coding(BinaryTree::Node* root, map<char,BitVector*>& arr, BitVector *B)`: Instance and encode each tree node's bitvector
+- `huffman_coding(BinaryTree::Node *root, map<char,string>& arr, string curr)`: encode string curr on each node's data
+- `avarage_lenght_codes(vector<ULL> v1, vector<double> v2)`: returns average number of bits 
+- `minimum_length_codes(vector<ULL> v1)`: returns the minimum possible average code length
+- `worst_case_entropy(double setSize)`: returns the minimum quantity of bits necessary to every node has a unique code
+
+# Usage
+
+To use HuffmanTree, it's necessary to instantiate HuffmanTree
+
+
+# Depends on
+
+- [BitVector](Gonzalo-2-Entropy-and-Enconding) — the underlying Huffman and Entropy
+- `<cmath>` - `log2`
+- `<string>` - `size`, `insert`
+- `<queue>` - `priority_queue`, `push`, `pop`, `top`
+- `<vector>` - `size`
+- `<map>` - `map<char, BitVector*>`, `map<char, BitVector*>`
+- `<set>` - 
