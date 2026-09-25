@@ -88,8 +88,50 @@ Useful Media:
 
 # Usage
 
-To use HuffmanTree, it's necessary to instantiate HuffmanTree
+You can can build a Huffman Tree from a string, instantiating the structure.
 
+## Building a Huffman Tree from a string
+You instantiate a Huffman Tree structure directly with an arbitrary string. The constructor is going to create a heap probabilities frequency and, based on it, Huffman Tree will receive each node according to its priority on queue.
+
+```cpp
+#include "huffman.hpp"
+
+string S;
+\\S can be whatever string you want
+HuffmanTree tree(S)
+```
+
+## Huffman coding
+You encode the nodes on Huffman Tree with `huffman_coding`, you create a map to know the code of each characters in the input string
+
+```cpp
+map<char, string> codes;
+tree.huffman_coding(tree.getRoot(), codes, "");
+
+for (auto const& kv : codes) {
+        cout << kv.first << " - " << kv.second << endl;
+    }
+```
+
+## Operations
+There are some maps and vectors useful to execute Huffman Tree operations:
+
+```cpp
+map<char, string> freq;
+for (char c: S) freq[c] += 1.0;
+
+vector<unsigned long long> lens;
+vector<double> probs;
+for (auto& kv : freq) {
+        kv.second /= size;
+        lens.push_back(codes[kv.first].size());
+        probs.push_back(kv.second);
+    }
+
+tree.average_length_codes(lens, prob);
+tree.minimum_average_code_length(probs);
+tree.worst_case_entropy((double)lens.size());
+```
 
 # Depends on
 
