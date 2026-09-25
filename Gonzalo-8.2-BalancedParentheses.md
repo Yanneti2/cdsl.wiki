@@ -35,7 +35,9 @@ a DFS traversal:
 - Node 1 (Root): Visited for the first time $\rightarrow$ append
 1.
 
-- Node 2: Visited $\rightarrow$ append 1.Node 3: Visited $\rightarrow$ append 1.
+- Node 2: Visited $\rightarrow$ append 1.
+
+- Node 3: Visited $\rightarrow$ append 1.
 
 - Node 3 has no children, so its subtree ends $\rightarrow$ append 0.
 
