@@ -135,7 +135,7 @@ tree.worst_case_entropy((double)lens.size());
 
 # Depends on
 
-- [BitVector](Gonzalo-2-Entropy-and-Enconding) — the underlying Huffman and Entropy
+- [BitVector](Gonzalo-2-Entropy-and-Enconding)
 - `<cmath>` - `log2`
 - `<string>` - `size`, `insert`
 - `<queue>` - `priority_queue`, `push`, `pop`, `top`
