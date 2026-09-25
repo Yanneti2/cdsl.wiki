@@ -32,8 +32,7 @@ take this tree as example:
 To build the BP representation, we start with an empty bitvector $B$ and perform
 a DFS traversal:
 
-- Node 1 (Root): Visited for the first time $\rightarrow$ append
-1.
+- Node 1 (Root): Visited for the first time $\rightarrow$ append 1.
 
 - Node 2: Visited $\rightarrow$ append 1.
 
